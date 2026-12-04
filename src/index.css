@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #1D1A22;
+  --cream: #F8F2EA;
+  --dark: #191A1E;
+  --flav: #F8F2EA;
+  --flav-light: #FFFFFF;
+  --flav-dark: #D9D1C5;
+  --flav-fg: #1D1A22;
+  --flav-glow: rgba(29, 26, 34, 0.16);
+  --rv: transparent;
+  --ease: cubic-bezier(.22, .8, .24, 1);
+  --ease-entrance: cubic-bezier(.16, 1, .3, 1);
+  --ease-slide: cubic-bezier(.25, .75, .2, 1);
+  --font-display: 'Archivo Black', Impact, sans-serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--flav);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--flav);
+    color: var(--ink);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Global persistent Three.js canvas */
+#gl {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  display: block;
+}
+
+/* Section 02 pinned discovery viewport */
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Frosted navigation pill: crisp translucent backing everywhere, blur enabled on hardware GPU */
+.nav-frosted {
+  background-color: rgba(248, 242, 234, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 12px 32px rgba(25, 26, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+html.has-hw-gl .nav-frosted {
+  background-color: rgba(248, 242, 234, 0.72);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+.nav-frosted-dark {
+  background-color: rgba(25, 26, 30, 0.88);
+  border: 1px solid rgba(248, 242, 234, 0.18);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(248, 242, 234, 0.08);
+}
+
+html.has-hw-gl .nav-frosted-dark {
+  background-color: rgba(25, 26, 30, 0.72);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+/* Entrance animations */
+@keyframes navSlideDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ringReveal {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.72);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes heroMetaReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cutoutFloatA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(0, -11px, 0) rotate(-1deg);
+  }
+}
+
+@keyframes cutoutFloatB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(4deg);
+  }
+  50% {
+    transform: translate3d(0, 10px, 0) rotate(2deg);
+  }
+}
+
+.animate-nav-enter {
+  animation: navSlideDown 900ms var(--ease-entrance) both;
+}
+
+.animate-ring-enter {
+  animation: ringReveal 1100ms var(--ease-entrance) both;
+}
+
+.animate-hero-meta {
+  animation: heroMetaReveal 780ms var(--ease-entrance) both;
+}
+
+.animate-cutout-a {
+  animation: cutoutFloatA 5.4s ease-in-out infinite;
+}
+
+.animate-cutout-b {
+  animation: cutoutFloatB 6.1s ease-in-out infinite;
+}
+
+/* Outline counter typography */
+.hero-outline-counter {
+  font-family: var(--font-display);
+  color: inherit;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke-width: 2px;
+  -webkit-text-stroke-color: currentColor;
+  line-height: 0.84;
+  letter-spacing: -0.04em;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Cart drawer slide-in animation */
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(32px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-drawer-enter {
+  animation: drawerSlideIn 260ms var(--ease) both;
+}
+
+/* Hide scrollbar on horizontal mobile shop strip while preserving native touch scroll */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-nav-enter,
+  .animate-ring-enter,
+  .animate-hero-meta,
+  .animate-cutout-a,
+  .animate-cutout-b,
+  .animate-drawer-enter {
+    animation: none !important;
+  }
+}

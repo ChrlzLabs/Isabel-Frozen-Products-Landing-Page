@@ -1,0 +1,6 @@
+{
+  "name": "Isabel Frozen Products",
+  "description": "Explore Isabel Frozen Products through an interactive product experience. Discover Pork Tocino, Beef Tapa, Skinless Longganisa, Pork BBQ and Cheezy Ham.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
