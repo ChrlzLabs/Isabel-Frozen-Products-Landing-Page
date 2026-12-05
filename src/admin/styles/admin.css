@@ -1,0 +1,306 @@
+/* ==========================================================================
+   Isabel Frozen Products — Phase 02 Administrator Design System
+   Strictly scoped under .admin-root and html[data-admin-active="true"]
+   Zero style or CSS variable leakage to the public storefront (/).
+   ========================================================================== */
+
+html[data-admin-active="true"],
+html[data-admin-active="true"] body {
+  background-color: #111318;
+  color: #f8f2ea;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html[data-admin-active="true"][data-admin-theme="light"],
+html[data-admin-active="true"][data-admin-theme="light"] body {
+  background-color: #f8f7f5;
+  color: #252525;
+}
+
+.admin-root {
+  --admin-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --admin-font-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Brand accents */
+  --admin-brand-red: #ac0303;
+  --admin-brand-red-hover: #930202;
+  --admin-brand-red-deep: #850000;
+  --admin-brand-red-soft: rgba(172, 3, 3, 0.16);
+  --admin-brand-gold: #b08235;
+  --admin-brand-gold-text: #d7aa58;
+  --admin-brand-gold-soft: rgba(176, 130, 53, 0.16);
+
+  /* Dark Mode (Default) */
+  --admin-bg: #111318;
+  --admin-surface: #181b22;
+  --admin-card: #21252e;
+  --admin-card-hover: #272c37;
+  --admin-input-bg: #161920;
+  --admin-border: #303641;
+  --admin-border-subtle: rgba(255, 255, 255, 0.08);
+  --admin-text-primary: #f8f2ea;
+  --admin-text-secondary: #9ca3af;
+  --admin-text-muted: #848c9c;
+  --admin-overlay: rgba(8, 10, 14, 0.72);
+  --admin-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --admin-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+
+  /* Semantic tokens — Dark Mode */
+  --admin-success-bg: rgba(22, 163, 74, 0.15);
+  --admin-success-border: rgba(34, 197, 94, 0.34);
+  --admin-success-text: #4ade80;
+
+  --admin-warning-bg: rgba(217, 119, 6, 0.16);
+  --admin-warning-border: rgba(245, 158, 11, 0.36);
+  --admin-warning-text: #fbbf24;
+
+  --admin-error-bg: rgba(220, 38, 38, 0.16);
+  --admin-error-border: rgba(248, 113, 113, 0.38);
+  --admin-error-text: #fca5a5;
+
+  --admin-info-bg: rgba(37, 99, 235, 0.16);
+  --admin-info-border: rgba(96, 165, 250, 0.35);
+  --admin-info-text: #93c5fd;
+
+  --admin-draft-bg: rgba(176, 130, 53, 0.16);
+  --admin-draft-border: rgba(215, 170, 88, 0.36);
+  --admin-draft-text: #e0b86c;
+
+  --admin-disabled-bg: rgba(148, 163, 184, 0.12);
+  --admin-disabled-border: rgba(148, 163, 184, 0.24);
+  --admin-disabled-text: #94a3b8;
+
+  --admin-archived-bg: rgba(113, 113, 122, 0.18);
+  --admin-archived-border: rgba(161, 161, 170, 0.3);
+  --admin-archived-text: #cbd5e1;
+
+  background-color: var(--admin-bg);
+  color: var(--admin-text-primary);
+  font-family: var(--admin-font-sans);
+  min-height: 100svh;
+  width: 100%;
+  overflow-x: clip;
+  letter-spacing: 0.005em;
+}
+
+.admin-root[data-admin-theme="light"] {
+  --admin-brand-red-soft: rgba(172, 3, 3, 0.09);
+  --admin-brand-gold-text: #8a621c;
+  --admin-brand-gold-soft: rgba(176, 130, 53, 0.12);
+
+  --admin-bg: #f8f7f5;
+  --admin-surface: #ffffff;
+  --admin-card: #ffffff;
+  --admin-card-hover: #f3f1ed;
+  --admin-input-bg: #ffffff;
+  --admin-border: #e5e7eb;
+  --admin-border-subtle: rgba(17, 19, 24, 0.07);
+  --admin-text-primary: #252525;
+  --admin-text-secondary: #6b7280;
+  --admin-text-muted: #5b626e;
+  --admin-overlay: rgba(17, 19, 24, 0.45);
+  --admin-shadow-sm: 0 1px 2px rgba(17, 19, 24, 0.06);
+  --admin-shadow-md: 0 12px 28px rgba(17, 19, 24, 0.12);
+
+  /* Semantic tokens — Light Mode */
+  --admin-success-bg: #ecfdf5;
+  --admin-success-border: #a7f3d0;
+  --admin-success-text: #15803d;
+
+  --admin-warning-bg: #fffbeb;
+  --admin-warning-border: #fde68a;
+  --admin-warning-text: #b45309;
+
+  --admin-error-bg: #fef2f2;
+  --admin-error-border: #fecaca;
+  --admin-error-text: #b91c1c;
+
+  --admin-info-bg: #eff6ff;
+  --admin-info-border: #bfdbfe;
+  --admin-info-text: #1d4ed8;
+
+  --admin-draft-bg: #faf5eb;
+  --admin-draft-border: #e5d0a1;
+  --admin-draft-text: #855e18;
+
+  --admin-disabled-bg: #f3f4f6;
+  --admin-disabled-border: #e5e7eb;
+  --admin-disabled-text: #6b7280;
+
+  --admin-archived-bg: #f3f4f6;
+  --admin-archived-border: #d1d5db;
+  --admin-archived-text: #4b5563;
+
+  letter-spacing: 0;
+}
+
+.admin-root *,
+.admin-root *::before,
+.admin-root *::after {
+  box-sizing: border-box;
+}
+
+.admin-root :focus-visible {
+  outline: 2px solid var(--admin-brand-gold);
+  outline-offset: 2px;
+}
+
+.admin-mono {
+  font-family: var(--admin-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-surface-card {
+  background-color: var(--admin-card);
+  border: 1px solid var(--admin-border);
+  box-shadow: var(--admin-shadow-sm);
+}
+
+.admin-surface-panel {
+  background-color: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+}
+
+.admin-interactive-row {
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.admin-interactive-row:hover {
+  background-color: var(--admin-card-hover);
+}
+
+.admin-btn-primary {
+  background-color: var(--admin-brand-red);
+  color: #ffffff;
+  border: 1px solid transparent;
+  transition: background-color 150ms ease, transform 120ms ease, opacity 150ms ease;
+}
+
+.admin-btn-primary:hover:not(:disabled) {
+  background-color: var(--admin-brand-red-hover);
+}
+
+.admin-btn-primary:active:not(:disabled) {
+  background-color: var(--admin-brand-red-deep);
+}
+
+.admin-btn-secondary {
+  background-color: var(--admin-card);
+  color: var(--admin-text-primary);
+  border: 1px solid var(--admin-border);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.admin-btn-secondary:hover:not(:disabled) {
+  background-color: var(--admin-card-hover);
+}
+
+.admin-btn-ghost {
+  background-color: transparent;
+  color: var(--admin-text-secondary);
+  border: 1px solid transparent;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.admin-btn-ghost:hover:not(:disabled) {
+  background-color: var(--admin-card-hover);
+  color: var(--admin-text-primary);
+}
+
+.admin-btn-danger {
+  background-color: var(--admin-error-bg);
+  color: var(--admin-error-text);
+  border: 1px solid var(--admin-error-border);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.admin-btn-danger:hover:not(:disabled) {
+  background-color: #b91c1c;
+  color: #ffffff;
+  border-color: #b91c1c;
+}
+
+.admin-input-field {
+  background-color: var(--admin-input-bg);
+  color: var(--admin-text-primary);
+  border: 1px solid var(--admin-border);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.admin-input-field::placeholder {
+  color: var(--admin-text-muted);
+}
+
+.admin-input-field:focus {
+  border-color: var(--admin-brand-gold);
+  box-shadow: 0 0 0 3px var(--admin-brand-gold-soft);
+  outline: none;
+}
+
+.admin-input-field[aria-invalid="true"] {
+  border-color: var(--admin-error-text);
+}
+
+.admin-sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--admin-border) transparent;
+}
+
+.admin-sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.admin-sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.admin-sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--admin-border);
+  border-radius: 3px;
+}
+
+/* Circular radial theme reveal (View Transitions API) */
+html[data-admin-theme-transition="radial"]::view-transition-old(root),
+html[data-admin-theme-transition="radial"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-admin-theme-transition="radial"]::view-transition-old(root) {
+  z-index: 1;
+}
+
+html[data-admin-theme-transition="radial"]::view-transition-new(root) {
+  z-index: 9999;
+}
+
+.admin-radial-theme-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Login showcase subtle industrial grid texture */
+.admin-login-showcase-grid {
+  background-image:
+    radial-gradient(circle at 18% 18%, rgba(172, 3, 3, 0.22), transparent 52%),
+    radial-gradient(circle at 86% 82%, rgba(176, 130, 53, 0.16), transparent 48%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-root *,
+  .admin-root *::before,
+  .admin-root *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
